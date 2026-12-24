@@ -1,6 +1,6 @@
 # Full `NIFTY 50` Technicals, Target-Deviation Analysis & Rectified Strategy Scorecard
 
-- **Updated At (UTC):** `2026-12-24T14:15:37.954868+00:00` | **Latest NSE Bhavcopy:** `2026-12-24`
+- **Updated At (UTC):** `2026-12-24T19:56:56.294915+00:00` | **Latest NSE Bhavcopy:** `2026-12-24`
 - **Coverage:** **`49/50` active `NIFTY 50` stocks** + `POLYCAB` watch (excluded stale/demerged: `['TATAMOTORS']`)
 - **Dev / Unseen OOS Split:** Dev `2025-06-12`..`2026-08-06` (`285`d) | **OOS `2026-08-07`..`2026-12-24` (`95`d)**
 - **Best OOS Strategy (by Sharpe, `n>=20`):** **`S7_HYBRID_BE_TRAIL_1.0atr`** (OOS Net `INR +13,610.78`, WR `56.0%`, Sharpe `+0.666`, DD `3.32%` vs OOS `BuyAndHold` `INR -13,823.28`)
