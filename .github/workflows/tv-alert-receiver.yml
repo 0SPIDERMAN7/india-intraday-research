@@ -1,0 +1,128 @@
+name: Free Alert Receiver (Paper Logging Only)
+
+on:
+  # Trigger via GitHub API repository_dispatch (free; e.g., from any webhook relay or TradingView Essential+ webhook)
+  repository_dispatch:
+    types: [tradingview-alert]
+  # Free manual test trigger directly from the GitHub Actions UI
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: "Ticker symbol (e.g. ADANIENT, RELIANCE, BTCUSD)"
+        required: true
+        default: "RELIANCE"
+      action:
+        description: "Alert action (BUY, SELL, WAIT, TEST)"
+        required: true
+        default: "TEST"
+      price:
+        description: "Reference price (number)"
+        required: true
+        default: "1228.80"
+      timeframe:
+        description: "Timeframe (e.g. 5m, 15m, 1h, 1D)"
+        required: false
+        default: "1D"
+      note:
+        description: "Untrusted note/setup label (sanitized plain text)"
+        required: false
+        default: "Manual dispatch test"
+
+permissions:
+  contents: write
+
+jobs:
+  log-alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sanitize and log incoming alert (paper-only, zero live orders)
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+          IN_SYMBOL: ${{ inputs.symbol }}
+          IN_ACTION: ${{ inputs.action }}
+          IN_PRICE: ${{ inputs.price }}
+          IN_TF: ${{ inputs.timeframe }}
+          IN_NOTE: ${{ inputs.note }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from datetime import UTC, datetime
+          from pathlib import Path
+
+          def clean_str(val, max_len=120):
+              s = re.sub(r"[\x00-\x1f\x7f<>`]", " ", str(val or "")).strip()
+              return s[:max_len]
+
+          if os.environ.get("EVENT_NAME") == "repository_dispatch":
+              raw = json.loads(os.environ.get("CLIENT_PAYLOAD") or "{}")
+          else:
+              raw = {
+                  "symbol": os.environ.get("IN_SYMBOL"),
+                  "action": os.environ.get("IN_ACTION"),
+                  "price": os.environ.get("IN_PRICE"),
+                  "timeframe": os.environ.get("IN_TF"),
+                  "note": os.environ.get("IN_NOTE"),
+              }
+
+          sym = re.sub(r"[^A-Z0-9._:-]", "", str(raw.get("symbol") or "UNKNOWN").upper())[:24] or "UNKNOWN"
+          act = re.sub(r"[^A-Z_-]", "", str(raw.get("action") or "INFO").upper())[:16] or "INFO"
+          try:
+              px = round(float(raw.get("price") or 0.0), 4)
+          except (TypeError, ValueError):
+              px = 0.0
+          tf = re.sub(r"[^0-9A-Za-z]", "", str(raw.get("timeframe") or ""))[:8]
+          note = clean_str(raw.get("note") or raw.get("message") or "", 140)
+
+          entry = {
+              "received_at_utc": datetime.now(UTC).isoformat(),
+              "source": os.environ.get("EVENT_NAME", "unknown"),
+              "symbol": sym,
+              "action": act,
+              "price": px,
+              "timeframe": tf,
+              "note": note,
+              "paper_only": True,
+          }
+
+          log_path = Path("reports/tv_alerts_log.jsonl")
+          log_path.parent.mkdir(parents=True, exist_ok=True)
+          with log_path.open("a", encoding="utf-8") as fh:
+              fh.write(json.dumps(entry) + "\n")
+
+          rows = [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines() if line.strip()][-30:]
+          md = [
+              "# Incoming Alert Log (Paper-Only — Zero Live Orders)",
+              "",
+              "- **Receiver cost:** ₹0 (GitHub Actions `repository_dispatch` / `workflow_dispatch`).",
+              "- **TradingView note:** Native TradingView Webhook URL requires a paid TradingView plan (`Essential+`); do not bypass TradingView's paywall. This receiver works freely with manual dispatch, API triggers, or any free alert source.",
+              "",
+              "| Received (UTC) | Source | Symbol | TF | Action | Price | Note (sanitized) |",
+              "| :--- | :--- | :--- | :--- | :--- | ---: | :--- |",
+          ]
+          for r in reversed(rows):
+              md.append(f"| `{r['received_at_utc'][:19]}` | `{r['source']}` | **`{r['symbol']}`** | `{r['timeframe']}` | `{r['action']}` | {r['price']:.2f} | {r['note']} |")
+          Path("reports/TV_ALERTS_SUMMARY.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+          print("LOGGED_ALERT:", entry)
+          PY
+
+      - name: Commit sanitized alert log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/tv_alerts_log.jsonl reports/TV_ALERTS_SUMMARY.md
+          if git diff --cached --quiet; then
+            echo "No alert log changes."
+          else
+            git commit -m "Log sanitized paper alert [skip ci]"
+            git push
+          fi
