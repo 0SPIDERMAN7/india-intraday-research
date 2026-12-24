@@ -1,0 +1,27 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Local data, state databases, snapshots & logs
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.parquet
+logs/
+
+# Ephemeral report outputs
+reports/runs/
+
+# Python / uv environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/

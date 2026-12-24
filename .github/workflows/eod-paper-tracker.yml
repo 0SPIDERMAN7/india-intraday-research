@@ -1,0 +1,39 @@
+name: EOD Paper Tracker (Official NSE Bhavcopy)
+
+on:
+  schedule:
+    # 14:15 UTC = 19:45 IST, Mon-Fri (runs on GitHub cloud even when PC is OFF)
+    # NSE CM-UDiFF Bhavcopy publishes ~18:00-19:30 IST; holidays/404s are skipped safely.
+    - cron: "15 14 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  score-eod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Score forward paper tracker from official NSE Bhavcopy
+        run: python scripts/score_paper_tracker_eod.py
+
+      - name: Commit updated status if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/FORWARD_PAPER_TRACKER_STATUS.md reports/paper_tracker_state.json
+          if git diff --cached --quiet; then
+            echo "No new Bhavcopy updates to commit."
+          else
+            git commit -m "Update EOD paper tracker status [skip ci]"
+            git push
+          fi
