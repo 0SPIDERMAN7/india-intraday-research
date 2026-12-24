@@ -1,6 +1,6 @@
 # Automated EOD Forward Paper-Tracker Status
 
-- **Updated At (UTC):** `2026-12-24T13:32:43.788589+00:00` | **Run Date (`as_of`):** `2026-12-24`
+- **Updated At (UTC):** `2026-12-24T13:55:21.659758+00:00` | **Run Date (`as_of`):** `2026-12-24`
 - **Latest Bhavcopy Loaded:** `None yet (awaiting Mon 2026-12-28 open)`
 - **Source:** Official `nsearchives.nseindia.com` CM-UDiFF Bhavcopy (`is_synthetic=False`, **paper trading only — NOT financial advice**)
 - **Rules:** Re-anchors `2.0× ATR` SL, `2.0× ATR` T1, `3.0× ATR` T2 to actual **Dec 28 open** (`0.5%` = `₹5,000` risk-parity sizing, capped at `₹2L`); pessimistic stop-before-target; fixed 10-trading-day exit; exact NSE delivery RT cost (`0.1%` STT both legs, `0.015%` stamp buy, `₹15.93` DP sell, `3 bps` half-spread + `1 bp` slip/leg).
