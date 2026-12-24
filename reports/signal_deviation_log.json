@@ -1,0 +1,42 @@
+{
+  "updated_at_utc": "2026-12-24T14:15:37.901219+00:00",
+  "latest_bhavcopy": "2026-12-24",
+  "entries": [
+    {
+      "symbol": "ADANIENT",
+      "signal_date": "2026-12-24",
+      "rule": "RSI<30",
+      "ref_close": 2286.8,
+      "atr_14": 70.4384159669956,
+      "pred_sl_2atr": 2145.92,
+      "pred_t1_2atr": 2427.68,
+      "pred_t2_3atr": 2498.12,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "signal_date": "2026-12-24",
+      "rule": "IB_RECT",
+      "ref_close": 1015.2,
+      "atr_14": 29.15899047696121,
+      "pred_sl_2atr": 956.88,
+      "pred_t1_2atr": 1073.52,
+      "pred_t2_3atr": 1102.68,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "signal_date": "2026-12-24",
+      "rule": "RSI<30",
+      "ref_close": 1228.8,
+      "atr_14": 24.242310822679233,
+      "pred_sl_2atr": 1180.32,
+      "pred_t1_2atr": 1277.28,
+      "pred_t2_3atr": 1301.53,
+      "status": "PENDING",
+      "outcome": null
+    }
+  ]
+}

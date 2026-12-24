@@ -33,10 +33,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/FORWARD_PAPER_TRACKER_STATUS.md reports/paper_tracker_state.json reports/INDICATOR_ACCURACY_SCORECARD.md reports/nse_eod_cache.json
+          git add reports/FORWARD_PAPER_TRACKER_STATUS.md reports/paper_tracker_state.json reports/INDICATOR_ACCURACY_SCORECARD.md reports/NIFTY50_ACTIVE_SIGNALS.md reports/signal_deviation_log.json reports/nse_eod_cache.json
           if git diff --cached --quiet; then
             echo "No new Bhavcopy updates to commit."
           else
-            git commit -m "Update EOD paper tracker & indicator scorecard [skip ci]"
+            git commit -m "Update EOD paper tracker & NIFTY50 scorecard [skip ci]"
             git push
           fi
