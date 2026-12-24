@@ -1,0 +1,56 @@
+name: Intraday 5m Paper Trader & Self-Learning Loop
+
+on:
+  schedule:
+    # Mon-Fri NSE hours in UTC (IST = UTC+5:30):
+    #   03:45 UTC = 09:15 IST open
+    #   04:00..09:45 UTC = 09:30..15:15 IST every 15 min (square-off at 15:15 IST)
+    #   10:10 UTC = 15:40 IST post-close walk-forward learning & model update
+    - cron: "45 3 * * 1-5"
+    - cron: "*/15 4-9 * * 1-5"
+    - cron: "10 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Run mode: auto | tick | learn | status"
+        required: false
+        default: "auto"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday-paper-loop
+  cancel-in-progress: false
+
+jobs:
+  paper-step:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run paper trader step (zero live orders)
+        env:
+          # Optional ₹0 official Upstox v3 token; without it, safely falls back with explicit warning
+          UPSTOX_ACCESS_TOKEN: ${{ secrets.UPSTOX_ACCESS_TOKEN }}
+          RUN_MODE: ${{ inputs.mode || 'auto' }}
+        run: python scripts/live_paper_trader.py --mode "$RUN_MODE" --universe core15
+
+      - name: Commit updated paper state & model artifacts if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/live_paper_state.json reports/LIVE_PAPER_TRADING_STATUS.md reports/live_paper_models/active_model.json reports/live_paper_models/history.json
+          if git diff --cached --quiet; then
+            echo "No paper state updates to commit."
+          else
+            git commit -m "Update live 5m paper trading & learning state [skip ci]"
+            git push
+          fi
