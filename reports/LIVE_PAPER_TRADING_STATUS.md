@@ -1,6 +1,6 @@
 # Live / Near-Real-Time NSE Paper Trading & Self-Learning Status
 
-- **Updated (UTC):** `2026-12-29T11:38:52.327672+00:00` | **Latest 5m Bar:** `2026-12-29 15:25 IST`
+- **Updated (UTC):** `2026-12-29T12:11:37.426916+00:00` | **Latest 5m Bar:** `2026-12-29 15:25 IST`
 - **Data Provider:** `yahoo_v8_delayed_unofficial` | **Warnings:** `['UPSTOX_TOKEN_MISSING', 'UNOFFICIAL_DELAYED_FEED_WARNING']`
 - **Active PAPER Champion:** **`C0_NO_TRADE`** *(paper-only — zero live order endpoints)*
 - **Main Paper Equity:** `₹1,000,000.00` | **Net P&L:** `₹+0.00` | **Trades:** `0` (`0.0%` WR) | **Drawdown:** `0.00%` | **Costs:** `₹0.00`

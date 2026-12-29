@@ -6,9 +6,9 @@
     "UPSTOX_TOKEN_MISSING",
     "UNOFFICIAL_DELAYED_FEED_WARNING"
   ],
-  "last_tick_utc": "2026-12-29T11:38:52.327672+00:00",
+  "last_tick_utc": "2026-12-29T12:11:37.426916+00:00",
   "last_bar_utc": "2026-12-29T09:55:00+00:00",
-  "last_bar_age_sec": 5932.3,
+  "last_bar_age_sec": 7897.4,
   "last_processed_bar_utc": "2026-12-29T09:55:00+00:00",
   "last_learn_date_ist": "2026-12-29",
   "main_book": {
