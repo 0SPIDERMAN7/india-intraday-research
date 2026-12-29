@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-28T23:48:10.877056+00:00",
-  "latest_bhavcopy": "2026-12-28",
+  "updated_at_utc": "2026-12-29T21:10:51.120047+00:00",
+  "latest_bhavcopy": "2026-12-29",
   "entries": [
     {
       "symbol": "ADANIENT",
@@ -59,6 +59,42 @@
       "pred_sl_2atr": 1585.23,
       "pred_t1_2atr": 1706.77,
       "pred_t2_3atr": 1737.16,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "ADANIENT",
+      "signal_date": "2026-12-29",
+      "rule": "RSI<30",
+      "ref_close": 2256.0,
+      "atr_14": 66.54894029806498,
+      "pred_sl_2atr": 2122.9,
+      "pred_t1_2atr": 2389.1,
+      "pred_t2_3atr": 2455.65,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "signal_date": "2026-12-29",
+      "rule": "RSI<30",
+      "ref_close": 1221.0,
+      "atr_14": 23.370155760372135,
+      "pred_sl_2atr": 1174.26,
+      "pred_t1_2atr": 1267.74,
+      "pred_t2_3atr": 1291.11,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "TRENT",
+      "signal_date": "2026-12-29",
+      "rule": "IB_RECT",
+      "ref_close": 3264.0,
+      "atr_14": 82.34774109489247,
+      "pred_sl_2atr": 3099.3,
+      "pred_t1_2atr": 3428.7,
+      "pred_t2_3atr": 3511.04,
       "status": "PENDING",
       "outcome": null
     }
