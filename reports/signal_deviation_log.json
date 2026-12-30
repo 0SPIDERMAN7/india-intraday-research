@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-29T21:10:51.120047+00:00",
-  "latest_bhavcopy": "2026-12-29",
+  "updated_at_utc": "2026-12-30T22:00:39.460288+00:00",
+  "latest_bhavcopy": "2026-12-30",
   "entries": [
     {
       "symbol": "ADANIENT",
@@ -95,6 +95,66 @@
       "pred_sl_2atr": 3099.3,
       "pred_t1_2atr": 3428.7,
       "pred_t2_3atr": 3511.04,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "ADANIENT",
+      "signal_date": "2026-12-30",
+      "rule": "RSI<30",
+      "ref_close": 2256.5,
+      "atr_14": 66.93115884820197,
+      "pred_sl_2atr": 2122.64,
+      "pred_t1_2atr": 2390.36,
+      "pred_t2_3atr": 2457.29,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "POLYCAB",
+      "signal_date": "2026-12-30",
+      "rule": "RSI<30",
+      "ref_close": 6749.5,
+      "atr_14": 182.92949157695736,
+      "pred_sl_2atr": 6383.64,
+      "pred_t1_2atr": 7115.36,
+      "pred_t2_3atr": 7298.29,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "POWERGRID",
+      "signal_date": "2026-12-30",
+      "rule": "IB_RECT",
+      "ref_close": 273.7,
+      "atr_14": 5.692832762947309,
+      "pred_sl_2atr": 262.31,
+      "pred_t1_2atr": 285.09,
+      "pred_t2_3atr": 290.78,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "RELIANCE",
+      "signal_date": "2026-12-30",
+      "rule": "RSI<30",
+      "ref_close": 1220.7,
+      "atr_14": 23.908001777488757,
+      "pred_sl_2atr": 1172.88,
+      "pred_t1_2atr": 1268.52,
+      "pred_t2_3atr": 1292.42,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "signal_date": "2026-12-30",
+      "rule": "RSI<30",
+      "ref_close": 818.0,
+      "atr_14": 25.064720349273728,
+      "pred_sl_2atr": 767.87,
+      "pred_t1_2atr": 868.13,
+      "pred_t2_3atr": 893.19,
       "status": "PENDING",
       "outcome": null
     }
