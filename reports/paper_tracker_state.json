@@ -1,7 +1,7 @@
 {
-  "updated_at_utc": "2026-12-30T22:00:38.568335+00:00",
-  "as_of": "2026-12-30",
-  "latest_bhavcopy_date": "2026-12-30",
+  "updated_at_utc": "2026-12-31T20:54:59.140770+00:00",
+  "as_of": "2026-12-31",
+  "latest_bhavcopy_date": "2026-12-31",
   "bars_by_date": {
     "2026-12-28": {
       "ADANIENT": {
@@ -71,6 +71,29 @@
         "close": 1220.7,
         "volume": 20770317.0
       }
+    },
+    "2026-12-31": {
+      "ADANIENT": {
+        "open": 2236.0,
+        "high": 2251.9,
+        "low": 2212.1,
+        "close": 2248.5,
+        "volume": 1130708.0
+      },
+      "POLYCAB": {
+        "open": 7144.0,
+        "high": 7487.0,
+        "low": 7140.5,
+        "close": 7300.0,
+        "volume": 3194285.0
+      },
+      "RELIANCE": {
+        "open": 1220.7,
+        "high": 1231.0,
+        "low": 1213.2,
+        "close": 1231.0,
+        "volume": 7247516.0
+      }
     }
   },
   "scored": [
@@ -80,24 +103,24 @@
       "rsi_14_dec24": 22.4731,
       "atr_14_dec24": 67.38,
       "ref_close_dec24": 2286.8,
-      "status": "OPEN (Day 3/10)",
+      "status": "OPEN (Day 4/10)",
       "entry_date": "2026-12-28",
       "entry_open": 2290.7,
       "sl_2x_atr": 2155.94,
       "t1_2x_atr": 2425.46,
       "t2_3x_atr": 2492.84,
       "qty": 37,
-      "days_held": 3,
-      "last_date": "2026-12-30",
-      "last_close": 2256.5,
+      "days_held": 4,
+      "last_date": "2026-12-31",
+      "last_close": 2248.5,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
       "t1_hit_intraday": false,
       "t2_hit_intraday": false,
-      "gross_pnl_inr": -1265.4,
+      "gross_pnl_inr": -1561.4,
       "est_rt_cost_inr": 272.3,
-      "net_pnl_inr": -1537.7
+      "net_pnl_inr": -1833.7
     },
     {
       "symbol": "RELIANCE",
@@ -105,24 +128,24 @@
       "rsi_14_dec24": 29.9667,
       "atr_14_dec24": 23.34,
       "ref_close_dec24": 1228.8,
-      "status": "OPEN (Day 3/10)",
+      "status": "OPEN (Day 4/10)",
       "entry_date": "2026-12-28",
       "entry_open": 1228.0,
       "sl_2x_atr": 1181.32,
       "t1_2x_atr": 1274.68,
       "t2_3x_atr": 1298.02,
       "qty": 107,
-      "days_held": 3,
-      "last_date": "2026-12-30",
-      "last_close": 1220.7,
+      "days_held": 4,
+      "last_date": "2026-12-31",
+      "last_close": 1231.0,
       "exit_date": null,
       "exit_price": null,
       "exit_reason": null,
       "t1_hit_intraday": false,
       "t2_hit_intraday": false,
-      "gross_pnl_inr": -781.1,
+      "gross_pnl_inr": 321.0,
       "est_rt_cost_inr": 413.38,
-      "net_pnl_inr": -1194.48
+      "net_pnl_inr": -92.38
     },
     {
       "symbol": "POLYCAB",

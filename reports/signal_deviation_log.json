@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-30T22:00:39.460288+00:00",
-  "latest_bhavcopy": "2026-12-30",
+  "updated_at_utc": "2026-12-31T20:55:00.188610+00:00",
+  "latest_bhavcopy": "2026-12-31",
   "entries": [
     {
       "symbol": "ADANIENT",
@@ -155,6 +155,18 @@
       "pred_sl_2atr": 767.87,
       "pred_t1_2atr": 868.13,
       "pred_t2_3atr": 893.19,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "ADANIENT",
+      "signal_date": "2026-12-31",
+      "rule": "RSI<30",
+      "ref_close": 2248.5,
+      "atr_14": 65.321790359045,
+      "pred_sl_2atr": 2117.86,
+      "pred_t1_2atr": 2379.14,
+      "pred_t2_3atr": 2444.47,
       "status": "PENDING",
       "outcome": null
     }
