@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-31T20:55:00.188610+00:00",
-  "latest_bhavcopy": "2026-12-31",
+  "updated_at_utc": "2027-01-01T21:19:03.424675+00:00",
+  "latest_bhavcopy": "2027-01-01",
   "entries": [
     {
       "symbol": "ADANIENT",
@@ -167,6 +167,30 @@
       "pred_sl_2atr": 2117.86,
       "pred_t1_2atr": 2379.14,
       "pred_t2_3atr": 2444.47,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "ADANIENT",
+      "signal_date": "2027-01-01",
+      "rule": "RSI<30",
+      "ref_close": 2237.0,
+      "atr_14": 63.763091047683055,
+      "pred_sl_2atr": 2109.47,
+      "pred_t1_2atr": 2364.53,
+      "pred_t2_3atr": 2428.29,
+      "status": "PENDING",
+      "outcome": null
+    },
+    {
+      "symbol": "SBILIFE",
+      "signal_date": "2027-01-01",
+      "rule": "RSI<30",
+      "ref_close": 1677.7,
+      "atr_14": 39.72475128081549,
+      "pred_sl_2atr": 1598.25,
+      "pred_t1_2atr": 1757.15,
+      "pred_t2_3atr": 1796.87,
       "status": "PENDING",
       "outcome": null
     }
