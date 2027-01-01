@@ -1,6 +1,6 @@
 # Live / Near-Real-Time NSE Paper Trading & Self-Learning Status
 
-- **Updated (UTC):** `2026-12-31T17:50:37.807333+00:00` | **Latest 5m Bar:** `2026-12-31 15:25 IST`
+- **Updated (UTC):** `2027-01-01T11:50:01.928337+00:00` | **Latest 5m Bar:** `2027-01-01 15:25 IST`
 - **Data Provider:** `yahoo_v8_delayed_unofficial` | **Warnings:** `['UPSTOX_TOKEN_MISSING', 'UNOFFICIAL_DELAYED_FEED_WARNING']`
 - **Active PAPER Champion:** **`C0_NO_TRADE`** *(paper-only — zero live order endpoints)*
 - **Main Paper Equity:** `₹1,000,000.00` | **Net P&L:** `₹+0.00` | **Trades:** `0` (`0.0%` WR) | **Drawdown:** `0.00%` | **Costs:** `₹0.00`
@@ -12,22 +12,22 @@
 | Strategy | Role | MTM Equity | Net P&L (INR) | Trades | Win Rate | Costs (INR) | Sharpe | DD | Open |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `C0_NO_TRADE` | **CHAMPION** | ₹1,000,000.00 | ₹+0.00 | 0 | 0.0% | ₹0.00 | +0.000 | 0.00% | 0 |
-| `C1_ORB_TREND` | Shadow | ₹968,217.14 | ₹-31,782.86 | 136 | 41.2% | ₹30,490.74 | -30.684 | 3.18% | 0 |
-| `C2_VWAP_MEAN_REV` | Shadow | ₹989,494.42 | ₹-10,505.58 | 50 | 38.0% | ₹11,536.84 | -13.761 | 1.05% | 0 |
+| `C1_ORB_TREND` | Shadow | ₹959,950.87 | ₹-40,049.13 | 163 | 39.9% | ₹36,971.91 | -34.821 | 4.00% | 0 |
+| `C2_VWAP_MEAN_REV` | Shadow | ₹987,542.94 | ₹-12,457.06 | 59 | 39.0% | ₹13,728.27 | -15.197 | 1.25% | 0 |
 | `C3_ONLINE_LOGISTIC` | Shadow | ₹1,000,000.00 | ₹+0.00 | 0 | 0.0% | ₹0.00 | +0.000 | 0.00% | 0 |
 
 ## 2. Latest Purged Walk-Forward Self-Learning Cycle
 
-- **Model:** `lin_dual_20261231_1704` | **SHA256:** `89bf93530c76aab5…` | **Symbols:** `15`
-- **Split:** Dev `2026-10-05..2026-12-04 (42d)` (`42079` samples) → **1-day purge** → OOS `2026-12-08..2026-12-31 (17d)` (`17566` samples)
-- **Calibration & Drift:** OOS Brier `0.2497` *(coinflip = 0.2500)* | ECE `0.0304` | Pred PSI `0.1323` | Conformal `q_abs` `34.3 bps` | Est RT cost `11.91 bps`
+- **Model:** `lin_dual_20270101_1720` | **SHA256:** `0332a0247fd06a91…` | **Symbols:** `15`
+- **Split:** Dev `2026-10-06..2026-12-07 (42d)` (`42112` samples) → **1-day purge** → OOS `2026-12-09..2027-01-01 (17d)` (`17566` samples)
+- **Calibration & Drift:** OOS Brier `0.2495` *(coinflip = 0.2500)* | ECE `0.0183` | Pred PSI `0.0804` | Conformal `q_abs` `33.7 bps` | Est RT cost `11.91 bps`
 - **Self-Update Decision:** Kept Champion `C0_NO_TRADE` (no challenger cleared strict cost-adjusted OOS gates).
 
 | Strategy (Unseen OOS 60d Replay) | OOS Trades | WR | OOS Net (INR) | Costs (INR) | OOS Sharpe | DD | Failure/Outcome Breakdown |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
 | `C0_NO_TRADE` | 0 | 0.0% | ₹+0.00 | ₹0.00 | +0.000 | 0.00% | — |
-| `C1_ORB_TREND` | 446 | 39.5% | ₹-94,226.30 | ₹101,220.19 | -19.550 | 9.78% | CHOP_BREAKOUT:84, COST_ERODED_WIN:1, GAP_STOP:1, SQUARE_OFF_LOSS:7, WIN_SQUARE_OFF:9, WIN_TARGET:48 |
-| `C2_VWAP_MEAN_REV` | 141 | 35.5% | ₹-33,307.98 | ₹33,751.26 | -11.846 | 3.34% | COST_ERODED_WIN:7, GAP_STOP:6, SQUARE_OFF_LOSS:9, TREND_AGAINST_MR:69, WIN_SQUARE_OFF:11, WIN_TARGET:39 |
+| `C1_ORB_TREND` | 438 | 38.6% | ₹-100,145.16 | ₹98,943.24 | -22.383 | 10.01% | CHOP_BREAKOUT:83, SQUARE_OFF_LOSS:8, WIN_SQUARE_OFF:9, WIN_TARGET:50 |
+| `C2_VWAP_MEAN_REV` | 142 | 36.6% | ₹-30,318.07 | ₹34,080.75 | -11.252 | 3.08% | COST_ERODED_WIN:6, GAP_STOP:6, SQUARE_OFF_LOSS:9, TREND_AGAINST_MR:69, WIN_SQUARE_OFF:10, WIN_TARGET:42 |
 | `C3_ONLINE_LOGISTIC` | 0 | 0.0% | ₹+0.00 | ₹0.00 | +0.000 | 0.00% | — |
 
 ## 3. Open Main Paper Positions
